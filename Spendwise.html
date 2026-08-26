@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>SpendWise — Personal Finance</title>
+
+  <style>
+    /* =========================
+       RESET & GLOBAL
+    ========================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-light: #d1fae5;
+
+      --red: #ef4444;
+      --red-light: #fee2e2;
+
+      --blue: #3b82f6;
+      --orange: #f59e0b;
+
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+
+      --radius: 18px;
+    }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================== */
+
+    .navbar {
+      height: 72px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+
+      border-bottom: 1px solid var(--border);
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding: 0 6%;
+
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 12px;
+
+      background: var(--primary);
+      color: white;
+
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links button:hover,
+    .nav-links button.active {
+      color: var(--primary-dark);
+    }
+
+    .mobile-menu {
+      display: none;
+
+      border: none;
+      background: transparent;
+      font-size: 25px;
+    }
+
+    /* =========================
+       HERO
+    ========================== */
+
+    .hero {
+      min-height: 430px;
+
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+
+      align-items: center;
+      gap: 50px;
+
+      padding: 70px 7%;
+
+      background:
+        radial-gradient(
+          circle at 80% 20%,
+          rgba(16, 185, 129, 0.18),
+          transparent 35%
+        ),
+        linear-gradient(135deg, #f8fafc, #ecfdf5);
+    }
+
+    .hero-content {
+      animation: slideUp 0.7s ease;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+
+      padding: 7px 12px;
+
+      border-radius: 999px;
+
+      background: var(--primary-light);
+      color: var(--primary-dark);
+
+      font-size: 13px;
+      font-weight: 800;
+
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.02;
+      letter-spacing: -4px;
+
+      max-width: 700px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      max-width: 560px;
+
+      margin: 22px 0;
+
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+
+      padding: 13px 20px;
+
+      border-radius: 12px;
+
+      font-weight: 750;
+
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    /* =========================
+       HERO CARD
+    ========================== */
+
+    .hero-card {
+      background: #111827;
+      color: white;
+
+      padding: 25px;
+
+      border-radius: 24px;
+
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.22);
+
+      transform: rotate(2deg);
+
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .hero-card-top {
+      display: flex;
+      justify-content: space-between;
+
+      color: #9ca3af;
+      font-size: 13px;
+    }
+
+    .hero-balance {
+      margin: 25px 0;
+    }
+
+    .hero-balance small {
+      color: #9ca3af;
+    }
+
+    .hero-balance strong {
+      display: block;
+
+      margin-top: 5px;
+
+      font-size: 38px;
+    }
+
+    .mini-bars {
+      display: flex;
+      gap: 9px;
+
+      align-items: end;
+
+      height: 100px;
+    }
+
+    .mini-bars span {
+      flex: 1;
+
+      background: var(--primary);
+
+      border-radius: 7px 7px 2px 2px;
+
+      opacity: 0.85;
+    }
+
+    /* =========================
+       FEATURES
+    ========================== */
+
+    .section {
+      padding: 80px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 650px;
+
+      margin: 0 auto 45px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      letter-spacing: -1.5px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--card);
+
+      padding: 28px;
+
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+
+      transition: 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 14px;
+
+      background: var(--primary-light);
+
+      font-size: 22px;
+
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* =========================
+       APP / DASHBOARD
+    ========================== */
+
+    #app {
+      display: none;
+      padding: 45px 7% 80px;
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      gap: 20px;
+
+      margin-bottom: 28px;
+    }
+
+    .app-header h2 {
+      font-size: 32px;
+      letter-spacing: -1px;
+    }
+
+    .app-header p {
+      color: var(--muted);
+    }
+
+    .dashboard-grid {
+      display: grid;
+
+      grid-template-columns: repeat(4, 1fr);
+
+      gap: 16px;
+
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: white;
+
+      padding: 22px;
+
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+
+      box-shadow: 0 5px 20px rgba(15, 23, 42, 0.03);
+    }
+
+    .stat-card .label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .stat-card .value {
+      font-size: 25px;
+      font-weight: 800;
+
+      margin-top: 8px;
+    }
+
+    .income {
+      color: var(--primary-dark);
+    }
+
+    .expense {
+      color: var(--red);
+    }
+
+    .dashboard-main {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: white;
+
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+
+      padding: 25px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      margin-bottom: 20px;
+    }
+
+    .panel-header h3 {
+      font-size: 18px;
+    }
+
+    /* =========================
+       BUDGET
+    ========================== */
+
+    .budget-box {
+      margin-bottom: 20px;
+    }
+
+    .budget-info {
+      display: flex;
+      justify-content: space-between;
+
+      font-size: 14px;
+
+      margin-bottom: 9px;
+    }
+
+    .progress {
+      height: 10px;
+
+      background: #e5e7eb;
+
+      border-radius: 999px;
+
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+
+      width: 0%;
+
+      background: var(--primary);
+
+      border-radius: inherit;
+
+      transition: width 0.5s ease;
+    }
+
+    /* =========================
+       TRANSACTIONS
+    ========================== */
+
+    .transactions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .transaction {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding: 13px;
+
+      border-radius: 12px;
+
+      background: #f9fafb;
+    }
+
+    .transaction-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .transaction-icon {
+      width: 40px;
+      height: 40px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 11px;
+
+      background: #eef2ff;
+    }
+
+    .transaction-name {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .transaction-category {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .transaction-amount {
+      font-weight: 800;
+    }
+
+    .delete-btn {
+      border: none;
+      background: transparent;
+
+      color: #9ca3af;
+
+      margin-left: 10px;
+    }
+
+    .delete-btn:hover {
+      color: var(--red);
+    }
+
+    /* =========================
+       CHART
+    ========================== */
+
+    .chart {
+      height: 230px;
+
+      display: flex;
+      align-items: end;
+      justify-content: space-around;
+
+      gap: 10px;
+
+      padding-top: 25px;
+    }
+
+    .chart-column {
+      height: 100%;
+
+      flex: 1;
+
+      display: flex;
+      flex-direction: column;
+
+      justify-content: end;
+      align-items: center;
+
+      gap: 8px;
+    }
+
+    .bar {
+      width: 70%;
+
+      max-width: 45px;
+
+      background: linear-gradient(
+        to top,
+        var(--primary-dark),
+        var(--primary)
+      );
+
+      border-radius: 8px 8px 3px 3px;
+
+      min-height: 4px;
+
+      transition: height 0.5s ease;
+    }
+
+    .chart-column small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* =========================
+       MODAL
+    ========================== */
+
+    .modal-overlay {
+      position: fixed;
+
+      inset: 0;
+
+      background: rgba(15, 23, 42, 0.55);
+
+      display: none;
+      align-items: center;
+      justify-content: center;
+
+      padding: 20px;
+
+      z-index: 200;
+
+      backdrop-filter: blur(5px);
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 500px;
+
+      background: white;
+
+      border-radius: 22px;
+
+      padding: 28px;
+
+      animation: scaleIn 0.25s ease;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      margin-bottom: 25px;
+    }
+
+    .modal-close {
+      border: none;
+      background: #f3f4f6;
+
+      width: 35px;
+      height: 35px;
+
+      border-radius: 50%;
+
+      font-size: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
+    .form-group label {
+      display: block;
+
+      font-size: 13px;
+      font-weight: 700;
+
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+
+      border: 1px solid var(--border);
+
+      border-radius: 11px;
+
+      padding: 12px 13px;
+
+      outline: none;
+
+      background: white;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+    }
+
+    /* =========================
+       EMPTY STATE
+    ========================== */
+
+    .empty {
+      text-align: center;
+
+      color: var(--muted);
+
+      padding: 30px 10px;
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
+
+    footer {
+      background: #111827;
+      color: white;
+
+      padding: 40px 7%;
+
+      text-align: center;
+    }
+
+    footer p {
+      color: #9ca3af;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    /* =========================
+       TOAST
+    ========================== */
+
+    .toast {
+      position: fixed;
+
+      bottom: 25px;
+      right: 25px;
+
+      background: #111827;
+      color: white;
+
+      padding: 13px 18px;
+
+      border-radius: 12px;
+
+      box-shadow: var(--shadow);
+
+      transform: translateY(100px);
+      opacity: 0;
+
+      transition: 0.3s ease;
+
+      z-index: 500;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* =========================
+       ANIMATIONS
+    ========================== */
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: rotate(2deg) translateY(0);
+      }
+
+      50% {
+        transform: rotate(2deg) translateY(-10px);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.94);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================== */
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        max-width: 600px;
+        width: 100%;
+        margin: auto;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .dashboard-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .navbar {
+        padding: 0 5%;
+      }
+
+      .nav-links {
+        display: none;
+
+        position: absolute;
+
+        top: 72px;
+        left: 0;
+        right: 0;
+
+        background: white;
+
+        padding: 20px;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links button {
+        text-align: left;
+        padding: 10px;
+      }
+
+      .mobile-menu {
+        display: block;
+      }
+
+      .hero {
+        padding: 55px 5%;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .section {
+        padding: 60px 5%;
+      }
+
+      #app {
+        padding: 35px 5% 60px;
+      }
+
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .app-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .transaction {
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================
+       NAVBAR
+  ========================== -->
+
+  <header class="navbar">
+
+    <div class="logo">
+      <div class="logo-icon">₹</div>
+      SpendWise
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+
+      <button onclick="showHome()">
+        Home
+      </button>
+
+      <button onclick="showApp()">
+        Dashboard
+      </button>
+
+      <button onclick="scrollToFeatures()">
+        Features
+      </button>
+
+      <button onclick="showAbout()">
+        About
+      </button>
+
+    </nav>
+
+    <button
+      class="mobile-menu"
+      onclick="toggleMenu()"
+      aria-label="Open menu"
+    >
+      ☰
+    </button>
+
+  </header>
+
+
+  <!-- =========================
+       HOME
+  ========================== -->
+
+  <main id="home">
+
+    <section class="hero">
+
+      <div class="hero-content">
+
+        <div class="badge">
+          🇮🇳 Built for everyday Indian spending
+        </div>
+
+        <h1>
+          Know where your
+          <span>money goes.</span>
+        </h1>
+
+        <p>
+          SpendWise helps you track expenses, manage your budget,
+          and understand your spending — simply and clearly.
+        </p>
+
+        <div class="hero-buttons">
+
+          <button
+            class="btn btn-primary"
+            onclick="showApp()"
+          >
+            Start Tracking →
+          </button>
+
+          <button
+            class="btn btn-secondary"
+            onclick="scrollToFeatures()"
+          >
+            Explore Features
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <div class="hero-card">
+
+        <div class="hero-card-top">
+          <span>Current Balance</span>
+          <span>August</span>
+        </div>
+
+        <div class="hero-balance">
+
+          <small>Available balance</small>
+
+          <strong id="heroBalance">
+            ₹42,850
+          </strong>
+
+        </div>
+
+        <div class="mini-bars">
+          <span style="height: 35%"></span>
+          <span style="height: 55%"></span>
+          <span style="height: 42%"></span>
+          <span style="height: 75%"></span>
+          <span style="height: 60%"></span>
+          <span style="height: 90%"></span>
+          <span style="height: 68%"></span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="section" id="features">
+
+      <div class="section-title">
+
+        <h2>
+          Everything you need to stay in control.
+        </h2>
+
+        <p>
+          Simple tools designed to make personal finance less confusing.
+        </p>
+
+      </div>
+
+
+      <div class="features">
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            ₹
+          </div>
+
+          <h3>
+            Track Expenses
+          </h3>
+
+          <p>
+            Record your daily spending and see exactly where
+            your money is going.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            📊
+          </div>
+
+          <h3>
+            Understand Spending
+          </h3>
+
+          <p>
+            See your spending patterns through simple visual
+            insights and categories.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            🎯
+          </div>
+
+          <h3>
+            Manage Your Budget
+          </h3>
+
+          <p>
+            Set a monthly budget and keep your spending under control.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================
+       APPLICATION
+  ========================== -->
+
+  <section id="app">
+
+    <div class="app-header">
+
+      <div>
+        <h2>
+          Your Dashboard
+        </h2>
+
+        <p>
+          A simple overview of your money.
+        </p>
+      </div>
+
+      <button
+        class="btn btn-primary"
+        onclick="openTransactionModal()"
+      >
+        + Add Transaction
+      </button>
+
+    </div>
+
+
+    <!-- STAT CARDS -->
+
+    <div class="dashboard-grid">
+
+      <div class="stat-card">
+
+        <div class="label">
+          Current Balance
+        </div>
+
+        <div
+          class="value"
+          id="balance"
+        >
+          ₹0
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="label">
+          Total Income
+        </div>
+
+        <div
+          class="value income"
+          id="income"
+        >
+          ₹0
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="label">
+          Total Expenses
+        </div>
+
+        <div
+          class="value expense"
+          id="expenses"
+        >
+          ₹0
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="label">
+          Monthly Budget
+        </div>
+
+        <div
+          class="value"
+          id="budgetValue"
+        >
+          ₹30,000
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <div class="dashboard-main">
+
+
+      <!-- LEFT -->
+
+      <div>
+
+        <!-- CHART -->
+
+        <div class="panel">
+
+          <div class="panel-header">
+
+            <h3>
+              Spending Overview
+            </h3>
+
+            <span
+              style="
+                color: var(--muted);
+                font-size: 13px;
+              "
+            >
+              Last 7 transactions
+            </span>
+
+          </div>
+
+          <div
+            class="chart"
+            id="chart"
+          ></div>
+
+        </div>
+
+
+        <br />
+
+
+        <!-- TRANSACTIONS -->
+
+        <div class="panel">
+
+          <div class="panel-header">
+
+            <h3>
+              Recent Transactions
+            </h3>
+
+          </div>
+
+          <div
+            class="transactions"
+            id="transactions"
+          ></div>
+
+        </div>
+
+      </div>
+
+
+      <!-- RIGHT -->
+
+      <div>
+
+        <div class="panel">
+
+          <div class="panel-header">
+
+            <h3>
+              Monthly Budget
+            </h3>
+
+            <button
+              class="delete-btn"
+              onclick="changeBudget()"
+              title="Change budget"
+            >
+              ✎
+            </button>
+
+          </div>
+
+
+          <div class="budget-box">
+
+            <div class="budget-info">
+
+              <span>
+                Spent
+              </span>
+
+              <strong id="budgetSpent">
+                ₹0
+              </strong>
+
+            </div>
+
+            <div class="progress">
+
+              <div
+                class="progress-bar"
+                id="progressBar"
+              ></div>
+
+            </div>
+
+          </div>
+
+
+          <p
+            id="budgetMessage"
+            style="
+              color: var(--muted);
+              font-size: 13px;
+            "
+          >
+            Start adding transactions to see your budget progress.
+          </p>
+
+        </div>
+
+
+        <br />
+
+
+        <div class="panel">
+
+          <h3 style="margin-bottom: 15px;">
+            Quick Tips
+          </h3>
+
+          <p
+            style="
+              color: var(--muted);
+              font-size: 14px;
+            "
+          >
+            💡 Track small expenses too. Those ₹50–₹100
+            purchases can add up quickly.
+          </p>
+
+          <br />
+
+          <p
+            style="
+              color: var(--muted);
+              font-size: 14px;
+            "
+          >
+            🎯 Try keeping your essential expenses below
+            your monthly budget.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       ABOUT
+  ========================== -->
+
+  <section
+    class="section hidden"
+    id="about"
+  >
+
+    <div class="section-title">
+
+      <h2>
+        About SpendWise
+      </h2>
+
+      <p>
+        SpendWise is a simple personal finance tool built
+        for people who want a clearer view of their everyday money.
+      </p>
+
+      <br />
+
+      <p>
+        This version stores your data locally in your browser.
+        No account or backend is required.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+
+  <footer>
+
+    <div class="logo" style="justify-content: center;">
+      <div class="logo-icon">₹</div>
+      SpendWise
+    </div>
+
+    <p>
+      Personal finance, made simple.
+    </p>
+
+    <p>
+      © 2026 SpendWise
+    </p>
+
+  </footer>
+
+
+  <!-- =========================
+       TRANSACTION MODAL
+  ========================== -->
+
+  <div
+    class="modal-overlay"
+    id="modalOverlay"
+  >
+
+    <div class="modal">
+
+      <div class="modal-header">
+
+        <h2>
+          Add Transaction
+        </h2>
+
+        <button
+          class="modal-close"
+          onclick="closeTransactionModal()"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <form id="transactionForm">
+
+        <div class="form-group">
+
+          <label>
+            Type
+          </label>
+
+          <select id="type" required>
+
+            <option value="expense">
+              Expense
+            </option>
+
+            <option value="income">
+              Income
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Amount (₹)
+          </label>
+
+          <input
+            type="number"
+            id="amount"
+            min="1"
+            placeholder="e.g. 500"
+            required
+          />
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Category
+          </label>
+
+          <select id="category" required>
+
+            <option value="Food">
+              🍔 Food
+            </option>
+
+            <option value="Travel">
+              🚗 Travel
+            </option>
+
+            <option value="Shopping">
+              🛍️ Shopping
+            </option>
+
+            <option value="Bills">
+              📱 Bills
+            </option>
+
+            <option value="Education">
+              📚 Education
+            </option>
+
+            <option value="Health">
+              ❤️ Health
+            </option>
+
+            <option value="Entertainment">
+              🎬 Entertainment
+            </option>
+
+            <option value="Other">
+              📦 Other
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Note
+          </label>
+
+          <input
+            type="text"
+            id="note"
+            placeholder="e.g. Lunch with friends"
+            maxlength="60"
+          />
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Date
+          </label>
+
+          <input
+            type="date"
+            id="date"
+            required
+          />
+
+        </div>
+
+
+        <button
+          class="btn btn-primary"
+          type="submit"
+          style="width: 100%;"
+        >
+          Add Transaction
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       TOAST
+  ========================== -->
+
+  <div
+    class="toast"
+    id="toast"
+  >
+    Transaction added successfully.
+  </div>
+
+
+  <script>
+
+    /* =========================
+       DATA
+    ========================== */
+
+    const STORAGE_KEY = "spendwise_transactions";
+
+    const BUDGET_KEY = "spendwise_budget";
+
+
+    let transactions =
+      JSON.parse(
+        localStorage.getItem(STORAGE_KEY)
+      ) || [];
+
+
+    let budget =
+      Number(
+        localStorage.getItem(BUDGET_KEY)
+      ) || 30000;
+
+
+    /* =========================
+       FORMAT INR
+    ========================== */
+
+    function formatINR(amount) {
+
+      return new Intl.NumberFormat(
+        "en-IN",
+        {
+          style: "currency",
+          currency: "INR",
+          maximumFractionDigits: 0
+        }
+      ).format(amount);
+
+    }
+
+
+    /* =========================
+       SAVE DATA
+    ========================== */
+
+    function saveData() {
+
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(transactions)
+      );
+
+      localStorage.setItem(
+        BUDGET_KEY,
+        budget
+      );
+
+    }
+
+
+    /* =========================
+       INITIAL DATA
+    ========================== */
+
+    function createDemoData() {
+
+      if (transactions.length > 0) {
+        return;
+      }
+
+
+      const today =
+        new Date().toISOString().split("T")[0];
+
+
+      transactions = [
+
+        {
+          id: Date.now() - 5,
+          type: "income",
+          amount: 30000,
+          category: "Salary",
+          note: "Monthly salary",
+          date: today
+        },
+
+        {
+          id: Date.now() - 4,
+          type: "expense",
+          amount: 450,
+          category: "Food",
+          note: "Lunch",
+          date: today
+        },
+
+        {
+          id: Date.now() - 3,
+          type: "expense",
+          amount: 280,
+          category: "Travel",
+          note: "Auto",
+          date: today
+        },
+
+        {
+          id: Date.now() - 2,
+          type: "expense",
+          amount: 1200,
+          category: "Shopping",
+          note: "Clothes",
+          date: today
+        }
+
+      ];
+
+      saveData();
+
+    }
+
+
+    /* =========================
+       SHOW APP
+    ========================== */
+
+    function showApp() {
+
+      document.getElementById("home").style.display = "none";
+
+      document.getElementById("about")
+        .classList.add("hidden");
+
+      document.getElementById("app").style.display = "block";
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+      renderDashboard();
+
+      closeMenu();
+
+    }
+
+
+    /* =========================
+       SHOW HOME
+    ========================== */
+
+    function showHome() {
+
+      document.getElementById("home").style.display = "block";
+
+      document.getElementById("app").style.display = "none";
+
+      document.getElementById("about")
+        .classList.add("hidden");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+      closeMenu();
+
+    }
+
+
+    /* =========================
+       ABOUT
+    ========================== */
+
+    function showAbout() {
+
+      document.getElementById("home").style.display = "none";
+
+      document.getElementById("app").style.display = "none";
+
+      document.getElementById("about")
+        .classList.remove("hidden");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+      closeMenu();
+
+    }
+
+
+    /* =========================
+       FEATURES
+    ========================== */
+
+    function scrollToFeatures() {
+
+      showHome();
+
+      setTimeout(() => {
+
+        document
+          .getElementById("features")
+          .scrollIntoView({
+            behavior: "smooth"
+          });
+
+      }, 100);
+
+    }
+
+
+    /* =========================
+       MOBILE MENU
+    ========================== */
+
+    function toggleMenu() {
+
+      document
+        .getElementById("navLinks")
+        .classList.toggle("open");
+
+    }
+
+
+    function closeMenu() {
+
+      document
+        .getElementById("navLinks")
+        .classList.remove("open");
+
+    }
+
+
+    /* =========================
+       MODAL
+    ========================== */
+
+    function openTransactionModal() {
+
+      document.getElementById("modalOverlay")
+        .style.display = "flex";
+
+      document.getElementById("date").value =
+        new Date().toISOString().split("T")[0];
+
+      document.getElementById("amount").focus();
+
+    }
+
+
+    function closeTransactionModal() {
+
+      document.getElementById("modalOverlay")
+        .style.display = "none";
+
+      document
+        .getElementById("transactionForm")
+        .reset();
+
+    }
+
+
+    /* =========================
+       ADD TRANSACTION
+    ========================== */
+
+    document
+      .getElementById("transactionForm")
+      .addEventListener(
+        "submit",
+        function (event) {
+
+          event.preventDefault();
+
+
+          const type =
+            document.getElementById("type").value;
+
+
+          const amount =
+            Number(
+              document.getElementById("amount").value
+            );
+
+
+          const category =
+            document.getElementById("category").value;
+
+
+          const note =
+            document.getElementById("note").value.trim()
+            || category;
+
+
+          const date =
+            document.getElementById("date").value;
+
+
+          if (!amount || amount <= 0) {
+
+            showToast(
+              "Please enter a valid amount."
+            );
+
+            return;
+
+          }
+
+
+          transactions.push({
+
+            id: Date.now(),
+
+            type,
+
+            amount,
+
+            category,
+
+            note,
+
+            date
+
+          });
+
+
+          saveData();
+
+          closeTransactionModal();
+
+          renderDashboard();
+
+          showToast(
+            type === "expense"
+              ? "Expense added successfully."
+              : "Income added successfully."
+          );
+
+        }
+      );
+
+
+    /* =========================
+       DELETE TRANSACTION
+    ========================== */
+
+    function deleteTransaction(id) {
+
+      transactions =
+        transactions.filter(
+          transaction =>
+            transaction.id !== id
+        );
+
+
+      saveData();
+
+      renderDashboard();
+
+      showToast(
+        "Transaction deleted."
+      );
+
+    }
+
+
+    /* =========================
+       CALCULATE TOTALS
+    ========================== */
+
+    function calculateTotals() {
+
+      let income = 0;
+      let expenses = 0;
+
+
+      transactions.forEach(transaction => {
+
+        if (transaction.type === "income") {
+
+          income += transaction.amount;
+
+        } else {
+
+          expenses += transaction.amount;
+
+        }
+
+      });
+
+
+      return {
+
+        income,
+
+        expenses,
+
+        balance: income - expenses
+
+      };
+
+    }
+
+
+    /* =========================
+       RENDER DASHBOARD
+    ========================== */
+
+    function renderDashboard() {
+
+      const totals =
+        calculateTotals();
+
+
+      document.getElementById("balance")
+        .textContent =
+        formatINR(totals.balance);
+
+
+      document.getElementById("income")
+        .textContent =
+        formatINR(totals.income);
+
+
+      document.getElementById("expenses")
+        .textContent =
+        formatINR(totals.expenses);
+
+
+      document.getElementById("budgetValue")
+        .textContent =
+        formatINR(budget);
+
+
+      document.getElementById("heroBalance")
+        .textContent =
+        formatINR(totals.balance);
+
+
+      renderTransactions();
+
+      renderBudget(totals.expenses);
+
+      renderChart();
+
+    }
+
+
+    /* =========================
+       RENDER TRANSACTIONS
+    ========================== */
+
+    function renderTransactions() {
+
+      const container =
+        document.getElementById("transactions");
+
+
+      if (transactions.length === 0) {
+
+        container.innerHTML = `
+          <div class="empty">
+            No transactions yet.<br>
+            Add your first transaction.
+          </div>
+        `;
+
+        return;
+
+      }
+
+
+      const sorted =
+        [...transactions]
+          .sort(
+            (a, b) =>
+              new Date(b.date) -
+              new Date(a.date)
+          )
+          .slice(0, 8);
+
+
+      container.innerHTML =
+        sorted.map(transaction => {
+
+          const isIncome =
+            transaction.type === "income";
+
+
+          const icon =
+            isIncome
+              ? "💰"
+              : getCategoryIcon(
+                  transaction.category
+                );
+
+
+          return `
+
+            <div class="transaction">
+
+              <div class="transaction-left">
+
+                <div class="transaction-icon">
+                  ${icon}
+                </div>
+
+                <div>
+
+                  <div class="transaction-name">
+                    ${escapeHTML(transaction.note)}
+                  </div>
+
+                  <div class="transaction-category">
+                    ${escapeHTML(transaction.category)}
+                    •
+                    ${formatDate(transaction.date)}
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <div>
+
+                <span
+                  class="transaction-amount ${
+                    isIncome
+                      ? "income"
+                      : "expense"
+                  }"
+                >
+                  ${isIncome ? "+" : "-"}
+                  ${formatINR(transaction.amount)}
+                </span>
+
+                <button
+                  class="delete-btn"
+                  onclick="deleteTransaction(${transaction.id})"
+                  title="Delete"
+                >
+                  ×
+                </button>
+
+              </div>
+
+            </div>
+
+          `;
+
+        }).join("");
+
+    }
+
+
+    /* =========================
+       CATEGORY ICON
+    ========================== */
+
+    function getCategoryIcon(category) {
+
+      const icons = {
+
+        Food: "🍔",
+
+        Travel: "🚗",
+
+        Shopping: "🛍️",
+
+        Bills: "📱",
+
+        Education: "📚",
+
+        Health: "❤️",
+
+        Entertainment: "🎬",
+
+        Other: "📦"
+
+      };
+
+
+      return icons[category] || "📦";
+
+    }
+
+
+    /* =========================
+       DATE
+    ========================== */
+
+    function formatDate(date) {
+
+      if (!date) return "";
+
+      return new Date(date).toLocaleDateString(
+        "en-IN",
+        {
+          day: "numeric",
+          month: "short"
+        }
+      );
+
+    }
+
+
+    /* =========================
+       BUDGET
+    ========================== */
+
+    function renderBudget(expenses) {
+
+      document.getElementById("budgetSpent")
+        .textContent =
+        formatINR(expenses);
+
+
+      const percentage =
+        budget > 0
+          ? (expenses / budget) * 100
+          : 0;
+
+
+      const progress =
+        Math.min(percentage, 100);
+
+
+      const bar =
+        document.getElementById("progressBar");
+
+
+      bar.style.width =
+        progress + "%";
+
+
+      if (percentage >= 100) {
+
+        bar.style.background =
+          "var(--red)";
+
+      } else if (percentage >= 80) {
+
+        bar.style.background =
+          "var(--orange)";
+
+      } else {
+
+        bar.style.background =
+          "var(--primary)";
+
+      }
+
+
+      const message =
+        document.getElementById(
+          "budgetMessage"
+        );
+
+
+      if (percentage >= 100) {
+
+        message.textContent =
+          "⚠️ You have reached your monthly budget.";
+
+      } else {
+
+        const remaining =
+          budget - expenses;
+
+
+        message.textContent =
+          `${formatINR(remaining)} remaining in your budget.`;
+
+      }
+
+    }
+
+
+    /* =========================
+       CHANGE BUDGET
+    ========================== */
+
+    function changeBudget() {
+
+      const value =
+        prompt(
+          "Enter your monthly budget in ₹:",
+          budget
+        );
+
+
+      if (value === null) {
+        return;
+      }
+
+
+      const newBudget =
+        Number(value);
+
+
+      if (
+        !newBudget ||
+        newBudget <= 0
+      ) {
+
+        showToast(
+          "Please enter a valid budget."
+        );
+
+        return;
+
+      }
+
+
+      budget = newBudget;
+
+      saveData();
+
+      renderDashboard();
+
+      showToast(
+        "Budget updated."
+      );
+
+    }
+
+
+    /* =========================
+       CHART
+    ========================== */
+
+    function renderChart() {
+
+      const chart =
+        document.getElementById("chart");
+
+
+      const expenseTransactions =
+        transactions
+          .filter(
+            transaction =>
+              transaction.type === "expense"
+          )
+          .slice(-7);
+
+
+      if (expenseTransactions.length === 0) {
+
+        chart.innerHTML = `
+          <div class="empty">
+            Add expenses to see your chart.
+          </div>
+        `;
+
+        return;
+
+      }
+
+
+      const max =
+        Math.max(
+          ...expenseTransactions.map(
+            transaction =>
+              transaction.amount
+          )
+        );
+
+
+      chart.innerHTML =
+        expenseTransactions
+          .map(transaction => {
+
+            const height =
+              max > 0
+                ? (transaction.amount / max) * 180
+                : 5;
+
+
+            return `
+
+              <div class="chart-column">
+
+                <div
+                  class="bar"
+                  style="height:${Math.max(height, 5)}px"
+                  title="${formatINR(transaction.amount)}"
+                ></div>
+
+                <small>
+                  ${escapeHTML(
+                    transaction.category
+                      .substring(0, 5)
+                  )}
+                </small>
+
+              </div>
+
+            `;
+
+          })
+          .join("");
+
+    }
+
+
+    /* =========================
+       TOAST
+    ========================== */
+
+    function showToast(message) {
+
+      const toast =
+        document.getElementById("toast");
+
+
+      toast.textContent =
+        message;
+
+
+      toast.classList.add("show");
+
+
+      setTimeout(() => {
+
+        toast.classList.remove("show");
+
+      }, 2500);
+
+    }
+
+
+    /* =========================
+       BASIC HTML ESCAPE
+    ========================== */
+
+    function escapeHTML(value) {
+
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+
+    }
+
+
+    /* =========================
+       CLOSE MODAL ON OUTSIDE CLICK
+    ========================== */
+
+    document
+      .getElementById("modalOverlay")
+      .addEventListener(
+        "click",
+        function (event) {
+
+          if (
+            event.target === this
+          ) {
+
+            closeTransactionModal();
+
+          }
+
+        }
+      );
+
+
+    /* =========================
+       START
+    ========================== */
+
+    createDemoData();
+
+    renderDashboard();
+
+  </script>
+
+</body>
+</html>
